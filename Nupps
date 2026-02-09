@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Love Nupur ❤️</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #ffd1dc, #ff9a9e);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 420px;
+      z-index: 3;
+    }
+
+    h1 { color: #e60073; }
+
+    button {
+      font-size: 18px;
+      padding: 12px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .yes { background: #ff4d88; color: white; }
+    .no { background: #ccc; }
+
+    #countdown {
+      font-size: 60px;
+      color: #e60073;
+      font-weight: bold;
+    }
+
+    /* Big heart */
+    .big-heart {
+      position: absolute;
+      font-size: 22px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Falling hearts */
+    .heart {
+      position: absolute;
+      top: -20px;
+      animation: fall 5s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Fireworks */
+    .firework {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: transparent;
+      border-radius: 50%;
+      box-shadow:
+        0 -30px #ff4d88,
+        21px -21px #ffcc00,
+        30px 0 #ff4d88,
+        21px 21px #ffcc00,
+        0 30px #ff4d88,
+        -21px 21px #ffcc00,
+        -30px 0 #ff4d88,
+        -21px -21px #ffcc00;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      from { transform: scale(0); opacity: 1; }
+      to { transform: scale(1.5); opacity: 0; }
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #e60073;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <div id="countdown">3</div>
+</div>
+
+<script>
+  // Countdown
+  let count = 3;
+  const countdownEl = document.getElementById("countdown");
+
+  const timer = setInterval(() => {
+    count--;
+    if (count > 0) {
+      countdownEl.textContent = count;
+    } else {
+      clearInterval(timer);
+      showQuestion();
+    }
+  }, 1000);
+
+  function showQuestion() {
+    document.getElementById("card").innerHTML = `
+      <h1>Nupur, will you marry me? 💍❤️</h1>
+      <button class="yes" onclick="sayYes()">YES</button>
+      <button class="no" onclick="sayYes()">NO</button>
+    `;
+    createBigHeart();
+  }
+
+  function sayYes() {
+    document.getElementById("card").innerHTML = `
+      <h1>Nupur said YES!!! 💕💍</h1>
+      <p>I love you forever.</p>
+      <div class="signature">— Jack</div>
+    `;
+
+    setInterval(createFallingHeart, 300);
+    setInterval(createFirework, 700);
+  }
+
+  function createBigHeart() {
+    const points = [
+      [-25,0], [-45,-20], [-65,0], [-45,25], [-25,45],
+      [0,65],
+      [25,45], [45,25], [65,0], [45,-20], [25,0]
+    ];
+
+    points.forEach(p => {
+      const h = document.createElement("div");
+      h.className = "big-heart";
+      h.textContent = "❤️";
+      h.style.left = `calc(50% + ${p[0]}px)`;
+      h.style.top = `calc(50% + ${p[1]}px)`;
+      document.body.appendChild(h);
+    });
+  }
+
+  function createFallingHeart() {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (16 + Math.random() * 20) + "px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5000);
+  }
+
+  function createFirework() {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.top = Math.random() * 50 + "vh";
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1000);
+  }
+</script>
+
+</body>
+</html>
